@@ -1,0 +1,103 @@
+{
+	"name": "Penwiki-Mannin",
+	"version": "0.2.30",
+	"author": "PenWikiCN",
+	"descriptionmsg": "penwiki-mannin-desc",
+	"namemsg": "skinname-penwiki-mannin",
+	"license-name": "GPL-2.0-or-later",
+	"type": "skin",
+	"requires": {
+		"MediaWiki": ">= 1.39.0"
+	},
+	"ValidSkinNames": {
+		"penwiki-mannin": {
+			"class": "SkinPenwikiMannin",
+			"args": [
+				{
+					"name": "penwiki-mannin",
+					"responsive": true,
+					"toc": false,
+					"templateDirectory": "templates",
+					"scripts": [
+						"skins.penwiki-mannin.js"
+					],
+					"styles": [
+						"skins.penwiki-mannin.styles"
+					],
+					"messages": [
+						"sitetitle",
+						"search",
+						"navigation-heading",
+						"toc",
+						"penwiki-mannin-jumptocontent",
+						"penwiki-mannin-jumptonavigation",
+						"penwiki-mannin-jumptosearch",
+						"penwiki-mannin-sitenav",
+						"penwiki-mannin-closenav",
+						"penwiki-mannin-account",
+						"penwiki-mannin-toc",
+						"penwiki-mannin-toc-sections",
+						"penwiki-mannin-brand-name",
+						"penwiki-mannin-brand-title"
+					]
+				}
+			]
+		}
+	},
+	"MessagesDirs": {
+		"Penwiki-Mannin": [
+			"i18n"
+		]
+	},
+	"AutoloadClasses": {
+		"SkinPenwikiMannin": "includes/SkinPenwikiMannin.php",
+		"PenwikiManninHooks": "includes/PenwikiManninHooks.php"
+	},
+	"Hooks": {
+		"RequestContextCreateSkin": "PenwikiManninHooks::onRequestContextCreateSkin"
+	},
+	"ResourceModules": {
+		"skins.penwiki-mannin.styles": {
+			"class": "ResourceLoaderSkinModule",
+			"features": {
+				"normalize": true,
+				"elements": true,
+				"content-media": true,
+				"content-links": true,
+				"content-links-external": true,
+				"content-tables": true,
+				"interface": true,
+				"interface-message-box": true,
+				"interface-category": true,
+				"interface-edit-section-links": true,
+				"i18n-ordered-lists": true,
+				"i18n-all-lists-margins": true,
+				"i18n-headings": true,
+				"toc": false,
+				"logo": false
+			},
+			"styles": [
+				"resources/penwiki-mannin.css",
+				"resources/penwiki-mannin-print.css"
+			],
+			"targets": [
+				"desktop",
+				"mobile"
+			]
+		},
+		"skins.penwiki-mannin.js": {
+			"scripts": [
+				"resources/penwiki-mannin.js"
+			],
+			"targets": [
+				"desktop",
+				"mobile"
+			]
+		}
+	},
+	"ResourceFileModulePaths": {
+		"localBasePath": "",
+		"remoteSkinPath": "Penwiki-Mannin"
+	},
+	"manifest_version": 2
+}
